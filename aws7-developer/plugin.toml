@@ -1,0 +1,59 @@
+# AWS 7 Developer — port of the IntelliJ plugin AWS7DeveloperPlugin (Actionsoft AWS platform).
+id = "haifennj.aws7-developer"
+name = "AWS 7 Developer"
+version = "1.0.1"
+description = """
+AWS 平台（Actionsoft）开发辅助：
+
+- **Write to 'local.gradle'**：为选中的应用目录生成 Gradle include 代码写入 local.gradle，已存在则移除。
+- **Link App**：把应用目录（及其 `web/` 目录）以符号链接方式接入 release 的 `apps/install` 与门户目录，已链接则删除。
+- **Copy to Desktop**：把选中的文件/文件夹复制到 `~/Desktop/<项目名>/`。
+- **Run Gradle Task…**：输入任务名，在终端里用项目 Gradle wrapper 运行（支持子项目）。
+"""
+authors = ["haifennj"]
+categories = ["tools"]
+engines.openidea = "^1.4"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "project.write", "process:sh"]
+
+[[contributes.commands]]
+id = "write-local-gradle"
+title = "Write to 'local.gradle'"
+category = "AWS 7 Developer"
+
+[[contributes.commands]]
+id = "link-app"
+title = "Link App"
+category = "AWS 7 Developer"
+
+[[contributes.commands]]
+id = "copy-to-desktop"
+title = "Copy to Desktop"
+category = "AWS 7 Developer"
+
+[[contributes.commands]]
+id = "run-gradle-task"
+title = "Run Gradle Task…"
+category = "AWS 7 Developer"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "write-local-gradle"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "link-app"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "copy-to-desktop"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "copy-to-desktop"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "run-gradle-task"

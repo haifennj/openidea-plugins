@@ -1,0 +1,56 @@
+# Handy Export Jar — port of the IntelliJ plugin export-jar (Handy Export Jar 2).
+id = "haifennj.export-jar"
+name = "Handy Export Jar"
+version = "1.0.1"
+description = """
+把选中的文件及其编译产物打包成 jar：
+
+- **Export Jar…**：在对话框里选择输出 jar、勾选导出项（源码 / class / 测试文件 / 目录条目），
+  可先调用项目自己的 Gradle 或 Maven 编译，再按包路径打包。
+- **Export Jar from Local Changes…**：用 Git 待提交（新增/修改）的文件执行同样的流程。
+"""
+authors = ["haifennj"]
+categories = ["tools"]
+engines.openidea = "^1.18"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "process:sh"]
+optional = ["vcs.read"]
+
+[[contributes.commands]]
+id = "export-jar"
+title = "Export Jar…"
+category = "Export Jar"
+
+[[contributes.commands]]
+id = "export-jar-changes"
+title = "Export Jar from Local Changes…"
+category = "Export Jar"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "export-jar"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "export-jar"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "export-jar"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-jar"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-jar-changes"
+
+[[contributes.dialogs]]
+id = "export"
+title = "Export Jar"
+web = "web/dialog.html"
+width = 780
+height = 520

@@ -1,0 +1,224 @@
+# AWS File Export — port of the IntelliJ plugin (com-actionsoft-aws-file-export-plugin).
+id = "haifennj.aws-file-export"
+name = "AWS File Export"
+version = "1.0.0"
+description = """
+AWS 平台开发辅助：一键把 release 目录里某一组固定位置的页面/资源打包成 zip 导出到桌面。
+
+Every "一键导出" command packages one fixed group of files from the AWS release
+directory into a timestamped zip in `~/Desktop/<project>/`, the same content and
+layout the IntelliJ plugin exported.
+"""
+authors = ["haifennj"]
+categories = ["tools"]
+engines.openidea = "^1.4"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "process:sh"]
+
+[[contributes.commands]]
+id = "export-20"
+title = "一键导出(流程运行PC)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-30"
+title = "一键导出(流程运行PC-低版浏览器) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-40"
+title = "一键导出(流程运行Mobile)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-50"
+title = "一键导出(表单设计器)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-60"
+title = "一键导出(流程设计器)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-80"
+title = "一键导出(实例运行管理)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-100"
+title = "一键导出(视图PC)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-110"
+title = "一键导出(视图PC-低版浏览器) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-120"
+title = "一键导出(视图Mobile)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-130"
+title = "一键导出(视图设计器)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-150"
+title = "一键导出(图表运行PC)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-160"
+title = "一键导出(图表运行PC-低版浏览器) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-170"
+title = "一键导出(图表运行Mobile)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-180"
+title = "一键导出(图表设计器)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-500"
+title = "一键导出(数据大屏-运行) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-510"
+title = "一键导出(数据大屏-设计器) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-530"
+title = "一键导出(门户管理) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-540"
+title = "一键导出(门户运行) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-550"
+title = "一键导出(门户运行-低版浏览器) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-560"
+title = "一键导出(门户运行-移动端) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-579"
+title = "一键导出(存储模型-设计器)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-580"
+title = "一键导出(字典模型-设计器)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-590"
+title = "一键导出(自动化-设计器) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-600"
+title = "一键导出(业务建模)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-601"
+title = "一键导出(工作箱)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-620"
+title = "一键导出(awsui@3.3.0) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-621"
+title = "一键导出(awsui@3.3.0-70) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-630"
+title = "一键导出(awsui@3.4.0) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-640"
+title = "一键导出(awsui@3.5.0) (AWS7)"
+category = "AWS File Export"
+
+[[contributes.commands]]
+id = "export-641"
+title = "一键导出(awsui@3.5.0-70) (AWS7)"
+category = "AWS File Export"
+
+# The entries the IntelliJ plugin showed directly in the Tools menu. The
+# level-2 ("更多") entries stay available through Find Action, since the tools
+# menu cannot hold a submenu.
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-20"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-30"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-40"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-50"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-60"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-100"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-110"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-120"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-130"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-150"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-160"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-170"
+
+[[contributes.menus]]
+menu = "tools"
+command = "export-180"

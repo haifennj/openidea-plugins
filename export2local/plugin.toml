@@ -1,0 +1,32 @@
+# Export to Local — port of the IntelliJ plugin export2Local-Optimized.
+id = "haifennj.export2local"
+name = "Export to Local"
+version = "1.0.0"
+description = """
+把选中的文件/文件夹导出到本地磁盘，保持 Maven 项目结构：
+Java 源码导出到 `<模块>/src/main/java/…`，资源导出到 `<模块>/src/main/resources/…`，
+已编译的 class 从 `target/classes` 导出，其他文件按模块内相对路径原样复制。
+"""
+authors = ["haifennj"]
+categories = ["tools"]
+engines.openidea = "^1.18"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "process:sh"]
+
+[[contributes.commands]]
+id = "export-to-local"
+title = "Export to Local"
+category = "Export to Local"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "export-to-local"
+
+[[contributes.dialogs]]
+id = "export"
+title = "Export to Local"
+web = "web/dialog.html"
+width = 760
+height = 480

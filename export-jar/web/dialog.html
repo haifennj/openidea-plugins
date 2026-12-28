@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Export Jar</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    display: flex; flex-direction: column; height: 100vh; margin: 0; padding: 14px 16px 0;
+    box-sizing: border-box; gap: 12px;
+    background: var(--openidea-bg); color: var(--openidea-fg);
+    font: var(--openidea-font-size, 13px) var(--openidea-font-ui, system-ui, sans-serif);
+  }
+  header { display: flex; align-items: baseline; gap: 8px; }
+  header h1 { font-size: 1.1em; margin: 0; color: var(--openidea-fg-strong); }
+  header .hint { color: var(--openidea-fg-muted); }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row label { color: var(--openidea-fg-muted); white-space: nowrap; }
+  #dest {
+    flex: 1; min-width: 0; padding: 6px 8px; background: var(--openidea-bg-input);
+    color: var(--openidea-fg); border: 1px solid var(--openidea-border); border-radius: 6px; font: inherit;
+  }
+  #dest:focus { outline: none; border-color: var(--openidea-focus-ring); }
+  button {
+    font: inherit; padding: 6px 14px; border-radius: 6px; cursor: default;
+    background: var(--openidea-bg-elevated); color: var(--openidea-fg);
+    border: 1px solid var(--openidea-border);
+  }
+  button:hover:not(:disabled) { background: var(--openidea-bg-hover); }
+  button:disabled { opacity: .5; }
+  button.primary { background: var(--openidea-accent); color: var(--openidea-fg-on-accent); border: none; }
+  .opts { display: flex; flex-wrap: wrap; gap: 14px 20px; }
+  .opts label { display: flex; gap: 6px; align-items: center; }
+  .files {
+    flex: 1; min-height: 0; display: flex; flex-direction: column;
+    border: 1px solid var(--openidea-border); border-radius: 8px; overflow: hidden;
+  }
+  .files-title {
+    padding: 6px 10px; background: var(--openidea-bg-elevated); color: var(--openidea-fg-muted);
+    border-bottom: 1px solid var(--openidea-border);
+  }
+  #list { overflow: auto; padding: 4px 10px; }
+  .file { padding: 5px 0; border-bottom: 1px solid var(--openidea-border); }
+  .file:last-child { border-bottom: none; }
+  .file .path {
+    color: var(--openidea-fg-muted); font-family: var(--openidea-font-mono, monospace);
+    font-size: 11px; word-break: break-all;
+  }
+  footer {
+    display: flex; gap: 8px; align-items: center;
+    /* The platform's own Close button sits right below: dock this row to the
+       bottom edge so both read as one footer area. */
+    margin-top: auto; padding: 2px 0 8px;
+  }
+  #status { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--openidea-fg-muted); }
+  #status.ok { color: var(--openidea-success); }
+  #status.bad { color: var(--openidea-danger); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Export Jar</h1>
+    <span class="hint" id="project"></span>
+  </header>
+
+  <div class="row">
+    <label for="dest">输出 Jar</label>
+    <input type="text" id="dest" spellcheck="false" autofocus placeholder="~/Desktop/....jar">
+    <button id="browse">选择…</button>
+  </div>
+
+  <div class="opts">
+    <label><input type="checkbox" id="java" checked> 导出 Java/Kotlin 源码</label>
+    <label><input type="checkbox" id="class" checked> 导出 class</label>
+    <label><input type="checkbox" id="test"> 包含测试文件</label>
+    <label><input type="checkbox" id="dir" checked> 添加目录条目</label>
+    <label><input type="checkbox" id="compile" checked> 先编译（Gradle/Maven）</label>
+  </div>
+
+  <div class="files">
+    <div class="files-title">选中的文件（<span id="count">0</span>）</div>
+    <div id="list"></div>
+  </div>
+
+  <footer>
+    <span id="status"></span>
+    <button id="go" class="primary">开始导出</button>
+  </footer>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+  let busy = false;
+
+  const post = (obj) => openidea.postMessage(JSON.stringify(obj));
+
+  function setStatus(msg, state) {
+    const el = $("#status");
+    el.textContent = msg || "";
+    el.className = state === true ? "ok" : state === false ? "bad" : "";
+  }
+
+  function setBusy(b) {
+    busy = b;
+    $("#go").disabled = b;
+    $("#browse").disabled = b;
+  }
+
+  function renderFiles(files) {
+    $("#count").textContent = String(files.length);
+    const list = $("#list");
+    list.textContent = "";
+    for (const f of files) {
+      const row = document.createElement("div");
+      row.className = "file";
+      const name = document.createElement("div");
+      name.textContent = f.rel || f.path;
+      const path = document.createElement("div");
+      path.className = "path";
+      path.textContent = f.path;
+      row.append(name, path);
+      list.append(row);
+    }
+  }
+
+  openidea.onMessage((text) => {
+    let m;
+    try { m = JSON.parse(text); } catch { return; }
+    if (m.op === "init") {
+      $("#dest").value = m.dest || "";
+      const parts = [];
+      if (m.project) parts.push("项目: " + m.project);
+      if (m.fromChanges) parts.push("来自本地变更");
+      $("#project").textContent = parts.join(" · ");
+      const o = m.opts || {};
+      $("#java").checked = o.java !== false;
+      $("#class").checked = o.class !== false;
+      $("#test").checked = !!o.test;
+      $("#dir").checked = o.dir !== false;
+      $("#compile").checked = o.compile !== false;
+      renderFiles(m.files || []);
+    } else if (m.op === "browsed") {
+      if (m.path) $("#dest").value = m.path;
+    } else if (m.op === "progress") {
+      setStatus(m.message || "", null);
+    } else if (m.op === "done") {
+      setBusy(false);
+      setStatus(m.message || "", !!m.ok);
+      if (m.ok) setTimeout(() => openidea.dialog.close(), 1200);
+    } else if (m.op === "error") {
+      setStatus(m.message || "出错了", false);
+    }
+  });
+
+  $("#browse").onclick = () => post({ op: "browse", current: $("#dest").value });
+
+  $("#go").onclick = () => {
+    if (busy) return;
+    setBusy(true);
+    setStatus("正在导出…", null);
+    post({
+      op: "export",
+      dest: $("#dest").value,
+      java: $("#java").checked,
+      class: $("#class").checked,
+      test: $("#test").checked,
+      dir: $("#dir").checked,
+      compile: $("#compile").checked,
+    });
+  };
+
+  $("#dest").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); $("#go").click(); }
+  });
+
+  post({ op: "init" });
+</script>
+</body>
+</html>
